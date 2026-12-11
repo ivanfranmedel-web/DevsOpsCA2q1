@@ -1,0 +1,542 @@
+ 1  gh api -X POST repos/ivanfranmedel-web/lab11/pages -f build_type=workflow
+    2  git add.
+    3  git add .
+    4  git commit -m "cicd v1"
+    5  git push -u origin main 
+    6  git status
+    7  mkdir .github\workflows -Force
+    8  mkdir -p .github/workflows
+    9  nano index.html 
+   10  nano .github/workflows/cicd.yaml
+   11  ls -a 
+   12  git add .
+   13  git commit -m "cicd v1"
+   14  git push -u origin man
+   15  git push -u origin main
+   16  nano index.html
+   17  git add .
+   18  git commit -m "cicd v2"
+   19  git push
+   20  nano index.html
+   21  git add .
+   22  git commit -m "cicd-v3"
+   23  git push 
+   24  nano .github/workflows/cicd.yaml
+   25  # Overwrite cicd.yml. The only change from before is the "paths" filter under "on: push"
+   26  cat > .github/workflows/cicd.yml << 'EOF'
+   27  name: cicd
+   28  on:
+   29    push:
+   30      branches: [main]
+   31      paths:
+   32        - '**.html'
+   33  permissions:
+   34    contents: read
+   35    pages: write
+   36    id-token: write
+   37  jobs:
+   38    ci-test:
+   39      runs-on: ubuntu-latest
+   40      steps:
+   41        - uses: actions/checkout@v4
+   42        - name: Validate HTML
+   43          run: npx --yes htmlhint index.html
+   44    cd-deploy:
+   45      needs: ci-test
+   46      runs-on: ubuntu-latest
+   47      environment:
+   48        name: github-pages
+   49      steps:
+   50        - uses: actions/checkout@v4
+   51        - uses: actions/configure-pages@v5
+   52        - uses: actions/upload-pages-artifact@v3
+   53          with:
+   54            path: .
+   55        - uses: actions/deploy-pages@v4
+   56  EOF
+   57  nano .github/workflows/bash-ci.yml
+   58  ls .github/workflows
+   59  cat cicd.yaml
+   60  nano .github/workflows/cicd.yaml
+   61  rm .github/workflows/cicd.yml
+   62  ls .github/workflows
+   63  git add .
+   64  git commit -m "split workflows"
+   65  git push 
+   66  gh workflow list
+   67  git mv .github/workflows/cicd.yaml .github/workflows/cicd.yml
+   68  cat > .github/workflows/cicd.yml << 'EOF'
+   69  name: cicd
+   70  on:
+   71    push:
+   72      branches: [main]
+   73      paths:
+   74        - '**.html'
+   75  permissions:
+   76    contents: read
+   77    pages: write
+   78    id-token: write
+   79  jobs:
+   80    ci-test:
+   81      runs-on: ubuntu-latest
+   82      steps:
+   83        - uses: actions/checkout@v4
+   84        - name: Validate HTML
+   85          run: npx --yes htmlhint index.html
+   86    cd-deploy:
+   87      needs: ci-test
+   88      runs-on: ubuntu-latest
+   89      environment:
+   90        name: github-pages
+   91      steps:
+   92        - uses: actions/checkout@v4
+   93        - uses: actions/configure-pages@v5
+   94        - uses: actions/upload-pages-artifact@v3
+   95          with:
+   96            path: .
+   97        - uses: actions/deploy-pages@v4
+   98  EOF
+   99  git add .
+  100  git commit -m "fixed cicd workflow"
+  101  git push
+  102  gh workflow list 
+  103  nano hello.sh
+  104  git add .
+  105  git commit -m "bash file v1"
+  106  git push 
+  107  gh run list --limit 3
+  108  gh run view --log-failes
+  109  gh run view --log-failed
+  110  nano hello.sh
+  111  git add .
+  112  git commit -m "bash file v2"
+  113  git push
+  114  nano index.html 
+  115  git add .
+  116  git commit -m "update hello message"
+  117  git push 
+  118  nano hello.sh
+  119  nano index.html
+  120  git status
+  121  git add .
+  122  git commit -m "edit both test"
+  123  git push 
+  124  gh run list --limit 4
+  125  git clone https://github.com/ivanfranmedel-web/exam1.git
+  126  git checkout -b ivan
+  127  nano team.txt
+  128  git add team.txt
+  129  git commit -m "team made"
+  130  git push -u origin ivan 
+  131  cd exam1
+  132  git checkout -b ivan
+  133  nano team.txt
+  134  git add team.txt
+  135  git commit -m "team made"
+  136  git push -u origin ivan 
+  137  cd main
+  138  git branch main
+  139  git checkout main
+  140  git pull origin main
+  141  cat team.txt 
+  142  cd ..
+  143  git clone https://github.com/ivanfranmedel-web/exam1-backup.git
+  144  cp exam1/team.txt exam1/README.md exam1-backup/ 
+  145  cd exam1-backup
+  146  ls
+  147  git add README.md team.txt
+  148  git commit -m "files added"
+  149  git push -u origin main
+  150  cd ..
+  151  cd exam1
+  152  nano team.txt
+  153  git add team.txt 
+  154  git checkout -b fix
+  155  nano team.txt
+  156  git add team.txt
+  157  git merge fix
+  158  git checkout main
+  159  git merge fix
+  160  git checkout fix
+  161  git commit -m "changed alice to bob"
+  162  git checkout main
+  163  git commit -m "ivan is now alice"
+  164  git merge fix
+  165  cat team.txt 
+  166  nano team.txt 
+  167  git add team.txt 
+  168  git commit -m "bob is now alice"
+  169  git merge fix
+  170  git checkout fic
+  171  git checkout fix
+  172  nano yeam.txt 
+  173  rm yeam.txt
+  174  nano team.txt
+  175  git add team.txt 
+  176  git commit -m "change"
+  177  git checkout main 
+  178  git merge fic
+  179  git merge fix
+  180  git reset --hard b0dbed6
+  181  nano team.txt
+  182  git add team.txt
+  183  git commit -m "alice main"
+  184  git merge fix
+  185  git checkout fix
+  186  nano team.txt
+  187  git add team.tct
+  188  git add team.txt
+  189  git commit -m "bob on fix"
+  190  git checkout main
+  191  git merge fix
+  192  rm fix
+  193  cat team.txt
+  194  cd ..
+  195  git clone https://github.com/ivanfranmedel-web/exam2.git
+  196  cd exam2
+  197  ls
+  198  cd exam2
+  199  cat > index.html << 'EOF'
+  200  <html>
+  201  <head><title>Exam</title></head>
+  202  <body>
+  203  <h1>Hello</h1>
+  204  <p>Welcome to my site
+  205  </body>
+  206  </html>
+  207  EOF
+  208  cat > hello.sh << 'EOF'
+  209  if [ $# == 1 ]
+  210  then
+  211    echo hi $1
+  212  fi
+  213  EOF
+  214  ls
+  215  cat index.html
+  216  mkdir -p .github/workflows
+  217  ls
+  218  ls -l
+  219  nano .github/workflows/cicd.yml
+  220  git add . && git commit -m "add site and workflow" && git push origin main
+  221  gh run list 
+  222  gh ath
+  223  gh auth 
+  224  gh run view --lg
+  225  gh run view --log
+  226  nano .github/workflows/bash-ci.yml 
+  227  echo "#test" >> hello.sh
+  228  git add . && git commit -m "add bash-ci" && git push origin main
+  229  nano hello.sh
+  230  git add . && git commit -m "added the bin bash" && git push origin main
+  231  gh run view --log
+  232  nano hello.sh
+  233  cd exam2
+  234  git add . && git commit -m "fixed" && git push origin main
+  235  nano index.html
+  236  git add index.html && git commit -m "fix html" && git push origin main
+  237  nano .github/workflows/cicd.yml
+  238  git clone https://github.com/ivanfranmedel-web/practice2.git
+  239  cd practice2
+  240  nano index.html
+  241  nano hello.sh
+  242  ls
+  243  mkdir -p .github/workflows
+  244  nano .github/workflows/cicd.yml
+  245  git add . && git commit -m "add site and workflows" &&git push origin main && gh run list
+  246  gh run list 
+  247  nano index.html
+  248  nano .github/workflows/cicd.yml
+  249  git add . && git commit -m "second add site and workflows" &&git push origin main
+  250  gh run list
+  251  nano .github/workflows/cicd.yml
+  252  git add . && git commit -m "third add site and workflows" &&git push origin main
+  253  cd practice2
+  254  git add index.hmtl && git commit -m "fixed html " &&git push origin main
+  255  ls
+  256  git add index.html && git commit -m "fixed html && git push origin main
+  257  git add index.html && git commit -m "fixed html" && git push origin main
+  258  cat > index.html << 'EOF'
+  259  <!DOCTYPE html>
+  260  <html lang="en">
+  261  <head>
+  262  <meta charset="utf-8">
+  263  <title>Exam</title>
+  264  </head>
+  265  <body>
+  266  <h1>Hello</h1>
+  267  <p>Welcome to my site</p>
+  268  </body>
+  269  </html>
+  270  EOF
+  271  git add index.html
+  272  git commit -m "fix html"
+  273  git push origin main
+  274  gh run list
+  275  mkdir -p .github/workflows
+  276  nano .github/workflows/cicd.yml
+  277  git add .
+  278  git commit -m "add site and workflow"
+  279  git push origin main
+  280  gh run list
+  281  nano .github/workflows/bash-ci.yml
+  282  echo "# test" >> hello.sh
+  283  git add .
+  284  git commit -m "add bash-ci"
+  285  git push origin main
+  286  gh run list
+  287  cat > hello.sh << 'EOF'
+  288  #!/bin/bash
+  289  if [ $# == 1 ]
+  290  then
+  291    echo "hi $1"
+  292  fi
+  293  EOF
+  294  git add hello.sh
+  295  git commit -m "add shebang"
+  296  git push origin main
+  297  gh run list
+  298  cat > .github/workflows/cicd.yml << 'EOF'
+  299  name: HTML CI/CD
+  300  on:
+  301    push:
+  302      paths: ['**.html']
+  303  permissions:
+  304    contents: read
+  305    pages: write
+  306    id-token: write
+  307  jobs:
+  308    ci-test:
+  309      runs-on: ubuntu-latest
+  310      steps:
+  311        - uses: actions/checkout@v4
+  312        - uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+  313          with:
+  314            root: ./
+  315    cd-deploy:
+  316      needs: ci-test
+  317      runs-on: ubuntu-latest
+  318      environment:
+  319        name: github-pages
+  320      steps:
+  321        - uses: actions/checkout@v4
+  322        - uses: actions/configure-pages@v5
+  323        - uses: actions/upload-pages-artifact@v3
+  324          with:
+  325            path: .
+  326        - uses: actions/deploy-pages@v4
+  327  EOF
+  328  git add . && git commit -m "fix workflow" && git push origin main
+  329  gh run list
+  330  git clone https://github.com/ivanfranmedel-web/mock1.git
+  331  cd mock1
+  332  git checkout -b ivan
+  333  nano a.txt
+  334  nano b.txt 
+  335  git add a.txt 
+  336  git add b.txt
+  337  git commit -m "added a and b"
+  338  git puah -u origin ivan
+  339  git push -u origin ivan
+  340  git pull origin main
+  341  ls
+  342  cd ..
+  343  git clone https://github.com/ivanfranmedel-web/mock1-copy.git
+  344  cp mock1/a.txt mock1/b.txt mock1-test
+  345  ls
+  346  cp mock1/a.txt mock1/b.txt mock1-copy/
+  347  cd mock1-copy
+  348  ls
+  349  git commit -m "added files"
+  350  git add a.txt
+  351  git add b.txt 
+  352  git commit -m "added files"
+  353  git push -u origin main
+  354  cat a.txt
+  355  cd ..
+  356  cd mock1
+  357  nano a.txt
+  358  git add a.txt 
+  359  git commit -m "ALICE"
+  360  whoami
+  361  git checkout main
+  362  nano a.txt
+  363  ls
+  364  nano a.txt
+  365  git add a.txt 
+  366  git commit -m "ALICE"
+  367  git push -u origin main 
+  368  git pull 
+  369  git pull ivan
+  370  ls
+  371  git pull origin main
+  372  git pull origin ivan
+  373  git fetch origin 
+  374  git reset --hard origin/main
+  375  cat a.tct 
+  376  cat a.txt
+  377  git checkut main
+  378  git checkout main
+  379  git checkout -b fix
+  380  ls
+  381  nano a.txt
+  382  git add a.txt && git commit -m "BOB" && git chekout main
+  383  git checkout main
+  384  nano a.txt
+  385  git add a.txt && git commit -m "ALICE"
+  386  git merge fix
+  387  nano a.txt
+  388  git add a.txt && git commit -m "resolved"
+  389  git push origin main 
+  390  git status
+  391  cd ..
+  392  git clone https://github.com/ivanfranmedel-web/mock2.git
+  393  cd mock2
+  394  cat > index.html << 'EOF'
+  395  <!DOCTYPE html>
+  396  <html lang="en">
+  397  <head>
+  398  <meta charset="utf-8">
+  399  <title>Mock</title>
+  400  </head>
+  401  <body>
+  402  <h1>Hello from the mock test</h2>
+  403  <p>Welcome</p>
+  404  </body>
+  405  </html>
+  406  EOF
+  407  cat > hello.sh << 'EOF'
+  408  if [ $# == 1 ]
+  409  then
+  410    echo "hi $1"
+  411  else
+  412    echo "need name as param"
+  413  fi
+  414  EOF
+  415  cat > cicd.yml << 'EOF'
+  416  name: HTML CI/CD Pipeline
+  417  on:
+  418    push:
+  419      paths: ['**.html']
+  420  permissions:
+  421    contents: read
+  422    pages: write
+  423    id-token: write
+  424  jobs:
+  425    ci-test:
+  426      runs-on: ubuntu-latest
+  427      steps:
+  428        - name: Checkout code
+  429          uses: actions/checkout@v4
+  430        - name: Validate HTML syntax
+  431          uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+  432          with:
+  433            root: ./
+  434    cd-deploy:
+  435      runs-on: ubuntu-latest
+  436      environment:
+  437        name: github-pages
+  438      steps:
+  439        - uses: actions/checkout@v4
+  440        - uses: actions/configure-pages@v5
+  441        - uses: actions/upload-pages-artifact@v3
+  442          with:
+  443            path: .
+  444        - uses: actions/deploy-pages@v4
+  445  EOF
+  446  ls
+  447  cat > bash-ci.yml << 'EOF'
+  448  name: Bash Script CI
+  449  on:
+  450    push:
+  451      paths: ['**.html']
+  452  jobs:
+  453    ci-bash:
+  454      runs-on: ubuntu-latest
+  455      steps:
+  456        - uses: actions/checkout@v4
+  457        - run: shellcheck *.sh
+  458  EOF
+  459  ls
+  460  mkdir -p .github.workflows
+  461  ls
+  462  mv cicd.yml bash-ci.yml .github/workflows/
+  463  mv cicd.yml bash-ci.yml .github/workflows
+  464  mkdir -p .github/workflows
+  465  ls
+  466  mv cicd.yml bash-ci.yml .github/workflows
+  467  nano .github/workflows/cicd.yml
+  468  nano .github/workflows/bash-ci.yml
+  469  git add .
+  470  git commit -m "fixed yml files"
+  471  git push -u origin main
+  472  gh run list
+  473  nano index.html 
+  474  git add . && git commit -m "mock" && git push origin main
+  475  gh run list
+  476  gh re-run list
+  477  ls
+  478  nano hello.sh
+  479  git add . && git commit -m "mock added bash" && git push origin main
+  480  gh run list
+  481  git clone https://github.com/pearse1104/DevOpsCA2q1
+  482  cd DevOpsCA2q1
+  483  ls
+  484  mkdir -p .github/workflows
+  485  mv cicd.yml .github/workflows
+  486  git add . && git commit -m "pushed 2 files" && git push origin main
+  487* cd 
+  488  git clone https://github.com/ivanfranmedel-web/DevOpsCA2q1.git
+  489  ls
+  490  cd DevOpsCA2q1
+  491  git add . && git commit -m "pushed 2 files" && git push -u origin main
+  492  cd ..
+  493* 
+  494  cd DevOpsCA2q1
+  495  git clone https://github.com/ivanfranmedel-web/DevOpsCA2q1.git
+  496  cd DevOpsCA2q1
+  497  ls
+  498  cd ..
+  499  cp DevOpsCA2q1/cicd.yaml DevOpsCA2q1/index.html DevOpsCA2q1/
+  500  ls
+  501  git add . && git commit -m "pushed 2 files" && git push DevOpsCA2q1
+  502  cd ..
+  503  ls
+  504  git clone https://github.com/ivanfranmedel-web/DevOpsCA2q1.git
+  505  git clone https://github.com/ivanfranmedel-web/DevsOpsCA2q1.git
+  506  cp DevOpsCA2q1/index.html DevOpsCA2q1/cicd.yaml DevsOpsCA2q1/
+  507  cp DevOpsCA2q1/index.html DevOpsCA2q1/.github/workflows/cicd.yaml DevsOpsCA2q1/
+  508  cd DevOpsCa2q1
+  509  ls
+  510  cd DevOpsCA2q1
+  511  git add . && git commit -m "pushed 2 files" 
+  512  git push https://github.com/ivanfranmedel-web/DevOpsCA2q1.git
+  513  git pull origin main
+  514  git push https://github.com/ivanfranmedel-web/DevOpsCA2q1.git
+  515  nano index.html
+  516  nano .github/workflows/cicd.yaml
+  517  nano .github/workflows/cicd.yml
+  518  nano index.html
+  519  whoami > Me.txt
+  520  history > History.txt
+  521  git add Me.txt && git commit -m "added ME" && git push origin main
+  522  cd ..
+  523  mv DevOpsCA2q1/DevOpssCA2q1
+  524  cd DevOpsCA2q1
+  525  nano .github/workflows/cicd.yaml
+  526  nano .github/workflows/cicd.yml
+  527  nano index.html
+  528  cd ..
+  529  cd DevsOpsCA2q1
+  530  git pull origin main
+  531  ls]
+  532  ls
+  533  ls .github/workflows
+  534  whoami > Me.txt
+  535  git add Me.txt && git commit -m "added me" && git push origin main
+  536  git pull
+  537  git config pull.rebase false
+  538* git add Me.txt && git commit -m "a
+  539  git pull origin main
+  540  git add index.html
+  541  git pull origin main
+  542  history
